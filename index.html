@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MN LD Search</title>
+<meta name="theme-color" content="#0a8f4a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<div class="top"><img class="logo" src="icons/logo.jpg" alt="Logo"></div>
+<h1>MN Dyeing Printing &amp; Washing Mills</h1>
+<div class="seg" id="dbs"><button data-db="BULK" class="on">Bulk</button><button data-db="SAMPLE">Sample</button></div>
+<div id="sbox"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Type LD number…"><div id="st"></div><button id="rf" type="button" class="rf">↻ Refresh data</button> <span id="sync" class="rf"></span></div>
+</header>
+<main>
+<div id="out"></div>
+
+<section id="p-add" class="panel hide"><div class="panelhead"><b id="addt">Add new</b><button class="back">✕ Close</button></div>
+<form id="f" autocomplete="off"><div id="fl"></div><div id="pinw" class="hide"><label>PIN</label><input id="pin" type="password" inputmode="numeric"></div>
+<button class="go" type="submit">Save to database</button><div id="msg"></div></form></section>
+
+<section id="p-exp" class="panel hide"><div class="panelhead"><b>Export</b><button class="back">✕ Close</button></div>
+<div class="c"><div class="ld">Export to Excel</div><div class="v">Downloads the full database in the same layout as your Recipe Folder files.</div><button class="go" data-x="BULK">Export BULK (.xlsx)</button><button class="go" data-x="SAMPLE">Export SAMPLE (.xlsx)</button><div id="xm"></div></div></section>
+
+<section id="p-imp" class="panel hide"><div class="panelhead"><b>Import</b><button class="back">✕ Close</button></div>
+<div class="c"><div class="ld">Import Excel file</div><div class="v" id="imdb"></div><label>File</label><input type="file" id="fi" accept=".xlsx,.xls,.xlsm,.csv">
+<select id="fs" class="hide"></select><div id="ip" class="v" style="margin-top:10px"></div>
+<div id="imo" class="hide"><label class="opt"><input type="radio" name="md" value="add" checked>Add new LDs only (skip LDs already in database)</label>
+<label class="opt"><input type="radio" name="md" value="upd">Add new LDs and update existing LDs</label></div>
+<div id="ipin" class="hide"><label>PIN</label><input id="pin2" type="password" inputmode="numeric"></div>
+<button class="go hide" id="ia" type="button">Import</button><div id="ims" style="margin-top:12px;font-weight:600"></div></div></section>
+
+<section id="p-loc" class="panel hide"><div class="panelhead"><b>Local file</b><button class="back">✕ Close</button></div>
+<div class="c"><div class="ld">Auto update from this computer</div>
+<div class="v" id="fname">Nothing connected</div>
+<button class="go" id="pickf" type="button">Connect Excel file</button>
+<button class="go alt" id="pick" type="button">Connect folder</button>
+<button class="go alt hide" id="allow" type="button">Allow access again</button>
+<button class="go alt hide" id="now" type="button">Sync now</button>
+<button class="go alt hide" id="stop" type="button">Disconnect</button>
+<div id="spinw" class="hide"><label>PIN (needed to update the database)</label><input id="spin" type="password" inputmode="numeric"></div>
+<label>Check for changes every</label><select id="every"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option></select>
+<label class="opt"><input type="checkbox" id="upd" checked>Also update existing LDs when the file has changes</label>
+<div id="log"></div></div>
+<button class="go hide" id="inst" type="button">Install app</button></section>
+</main>
+
+<div id="shade" class="hide"></div>
+<div id="menu" class="hide"><button data-p="add">＋ Add new</button><button data-p="exp">⬇ Export</button><button data-p="imp">⬆ Import</button><button data-p="loc">🔗 Local file</button></div>
+<button id="fab" aria-label="Menu">+</button>
+<script src="app.js"></script></body></html>
